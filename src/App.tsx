@@ -1,5 +1,5 @@
-import { TelaSetores } from "./features/setores/TelaSetores";
+import { WelcomeScreen } from "./features/acesso/WelcomeScreen";
 
 export default function App() {
-  return <TelaSetores />;
+  return <WelcomeScreen />;
 }
