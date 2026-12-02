@@ -1,4 +1,5 @@
 import type { Setor } from "./setor";
+import { hrefSetor, idLinkSetor } from "./useRotaSetores";
 import styles from "./Setores.module.css";
 
 function ChevronRight({ size }: { size: number }) {
@@ -24,7 +25,16 @@ export function SetorCard({ setor }: { setor: Setor }) {
   return (
     <article className={styles.card}>
       <div className={styles.cardConteudo}>
-        <h2 className={styles.cardTitulo}>{setor.nome}</h2>
+        <h2 className={styles.cardTitulo}>
+          {/* O link cobre o card inteiro (ver .cardLink::after no CSS). */}
+          <a
+            id={idLinkSetor(setor.id)}
+            className={styles.cardLink}
+            href={hrefSetor(setor.id)}
+          >
+            {setor.nome}
+          </a>
+        </h2>
         <div className={styles.tags}>
           {setor.categorias.map((categoria) => (
             <span className={styles.tag} key={categoria}>

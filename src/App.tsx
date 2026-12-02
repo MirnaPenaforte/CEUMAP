@@ -1,12 +1,32 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "./components/ui/Button";
 import { WelcomeScreen } from "./features/acesso/WelcomeScreen";
 import { TelaMapa } from "./features/mapa/TelaMapa";
-import { TelaSetores } from "./features/setores/TelaSetores";
+import { FluxoSetores } from "./features/setores/FluxoSetores";
+
+type Tela = "mapa" | "setores";
+
+function lerTela(): Tela {
+  const hash = window.location.hash;
+  return hash === "#/setores" || hash.startsWith("#/setores/")
+    ? "setores"
+    : "mapa";
+}
 
 export default function App() {
+  const [tela, setTela] = useState<Tela>(lerTela);
   const [entrou, setEntrou] = useState(false);
-  const [tela, setTela] = useState<"mapa" | "setores">("mapa");
+
+  useEffect(() => {
+    const aoMudarHash = () => setTela(lerTela());
+    window.addEventListener("hashchange", aoMudarHash);
+    return () => window.removeEventListener("hashchange", aoMudarHash);
+  }, []);
+
+  function navegar(destino: Tela) {
+    setTela(destino);
+    window.location.hash = destino === "mapa" ? "#/mapa" : "#/setores";
+  }
 
   if (!entrou) {
     return <WelcomeScreen onEntrar={() => setEntrou(true)} />;
@@ -29,7 +49,7 @@ export default function App() {
           variant={tela === "mapa" ? "primary" : "secondary"}
           style={{ flex: 1 }}
           aria-current={tela === "mapa" ? "page" : undefined}
-          onClick={() => setTela("mapa")}
+          onClick={() => navegar("mapa")}
         >
           Mapa
         </Button>
@@ -37,12 +57,12 @@ export default function App() {
           variant={tela === "setores" ? "primary" : "secondary"}
           style={{ flex: 1 }}
           aria-current={tela === "setores" ? "page" : undefined}
-          onClick={() => setTela("setores")}
+          onClick={() => navegar("setores")}
         >
           Setores
         </Button>
       </nav>
-      {tela === "mapa" ? <TelaMapa /> : <TelaSetores />}
+      {tela === "mapa" ? <TelaMapa /> : <FluxoSetores />}
     </>
   );
 }

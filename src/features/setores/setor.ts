@@ -8,4 +8,11 @@ export interface Setor {
   categorias: readonly CategoriaSetor[];
   descricaoCurta: string;
   localizacao?: string;
+  /**
+   * Campos usados só na tela de detalhe (dados mockados).
+   * São opcionais: se faltarem, o detalhe mostra "Não informado".
+   */
+  descricao?: string;
+  local?: string;
+  horario?: string;
 }
