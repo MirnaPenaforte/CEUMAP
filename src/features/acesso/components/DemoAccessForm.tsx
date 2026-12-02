@@ -4,11 +4,18 @@ import { DemoNotice } from "./DemoNotice";
 import { TextFieldAcesso } from "./TextFieldAcesso";
 import styles from "./DemoAccessForm.module.css";
 
-export function DemoAccessForm() {
+interface DemoAccessFormProps {
+  onEntrar: () => void;
+}
+
+export function DemoAccessForm({ onEntrar }: DemoAccessFormProps) {
   return (
     <form
       className={styles.form}
-      onSubmit={(e) => e.preventDefault()}
+      onSubmit={(e) => {
+        e.preventDefault();
+        onEntrar();
+      }}
     >
       <div className={styles.fields}>
         <TextFieldAcesso
