@@ -1,0 +1,31 @@
+:root {
+  --color-navy: #0B2A5B;
+  --color-gold: #F2B705;
+  --color-ink: #172B49;
+  --color-muted: #586A80;
+  --color-bg: #F4F7FB;
+  --color-line: #DCE4EE;
+  --color-white: #FFFFFF;
+  --color-blue: #EAF1FA;
+  --color-green: #16704A;
+
+  --font-family: Inter, system-ui, sans-serif;
+
+  --font-size-display: 32px;
+  --font-size-title: 24px;
+  --font-size-subtitle: 18px;
+  --font-size-body: 14px;
+  --font-size-caption: 12px;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+
+  --page-margin: 24px;
+  --card-radius: 12px;
+  --touch-target-min: 44px;
+  --icon-size: 24px;
+}

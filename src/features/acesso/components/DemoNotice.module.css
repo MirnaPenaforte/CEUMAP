@@ -1,0 +1,21 @@
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2, 16px);
+  padding: var(--space-2, 16px);
+  border: 1px solid var(--color-line, #DCE4EE);
+  border-radius: var(--card-radius, 12px);
+  background-color: var(--color-blue, #EAF1FA);
+  color: var(--color-ink, #172B49);
+}
+
+.icon {
+  flex: 0 0 var(--icon-size, 24px);
+  color: var(--color-navy, #0B2A5B);
+}
+
+.text {
+  margin: 0;
+  font-size: var(--font-size-caption, 12px);
+  line-height: 1.45;
+}

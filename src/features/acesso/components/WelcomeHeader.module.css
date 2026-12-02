@@ -1,0 +1,36 @@
+.header {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 235px;
+  padding: 52px var(--page-margin, 24px) 24px;
+  background-color: var(--color-navy, #0B2A5B);
+  color: var(--color-white, #FFFFFF);
+}
+
+.brand {
+  display: grid;
+  gap: 8px;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-title, 24px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: var(--font-size-caption, 12px);
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+}
+
+.illustration {
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+  display: block;
+  width: min(52%, 176px);
+  height: auto;
+}

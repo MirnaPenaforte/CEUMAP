@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Button } from "./components/ui/Button";
+import { WelcomeScreen } from "./features/acesso/WelcomeScreen";
 import { TelaMapa } from "./features/mapa/TelaMapa";
 import { FluxoSetores } from "./features/setores/FluxoSetores";
 
@@ -14,6 +15,7 @@ function lerTela(): Tela {
 
 export default function App() {
   const [tela, setTela] = useState<Tela>(lerTela);
+  const [entrou, setEntrou] = useState(false);
 
   useEffect(() => {
     const aoMudarHash = () => setTela(lerTela());
@@ -24,6 +26,10 @@ export default function App() {
   function navegar(destino: Tela) {
     setTela(destino);
     window.location.hash = destino === "mapa" ? "#/mapa" : "#/setores";
+  }
+
+  if (!entrou) {
+    return <WelcomeScreen onEntrar={() => setEntrou(true)} />;
   }
 
   return (
