@@ -1,0 +1,220 @@
+.tela {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--space-2);
+  max-width: 390px;
+  margin-inline: auto;
+  padding: var(--space-2) clamp(12px, 6.15vw, var(--page-margin));
+  background: var(--color-bg);
+  color: var(--color-navy);
+  font-family: var(--font-family);
+}
+
+.tela :is(h1, h2, h3, p) {
+  margin: 0;
+}
+
+.cabecalho h1 {
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  line-height: 34px;
+}
+
+.cabecalho p {
+  margin-top: 4px;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.cardProgresso {
+  display: grid;
+  grid-template-columns: minmax(0, 132px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(8px, 5vw, 20px);
+  min-height: 180px;
+  padding: 16px 16px 16px 12px;
+  border-radius: 16px;
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+.grafico {
+  display: grid;
+  place-items: center;
+}
+
+.rosca,
+.totalGrafico {
+  grid-area: 1 / 1;
+}
+
+.rosca {
+  display: block;
+  width: 100%;
+}
+
+.totalGrafico {
+  display: grid;
+  justify-items: center;
+  color: #d8e6fa;
+  font-size: var(--font-size-caption);
+  line-height: 17px;
+}
+
+.totalGrafico strong {
+  color: var(--color-white);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 39px;
+}
+
+.resumo {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.resumo h2,
+.cabecalhoCertificados h2 {
+  font-size: var(--font-size-subtitle);
+  font-weight: 700;
+  line-height: 25px;
+}
+
+.resumo p {
+  color: #d8e6fa;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.percentual {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  width: min(100%, 142px);
+  min-height: 28px;
+  margin-top: 6px;
+  padding: 4px 12px;
+  border-radius: 14px;
+  background: var(--color-gold);
+  color: var(--color-navy);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+}
+
+.aviso {
+  padding: 10px 12px;
+  border: 1px solid var(--color-gold);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-gold) 17%, var(--color-white));
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.certificados,
+.lista {
+  display: grid;
+  gap: 12px;
+}
+
+.cabecalhoCertificados {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+
+.cabecalhoCertificados h2 {
+  font-weight: 600;
+}
+
+.cabecalhoCertificados span,
+.dadosCertificado p {
+  color: var(--color-muted);
+  font-size: var(--font-size-caption);
+  line-height: 17px;
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.certificado {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  min-height: 104px;
+  padding: 14px 11px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--card-radius);
+  background: var(--color-white);
+}
+
+.iconePdf {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: 36px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--color-blue);
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 11px;
+}
+
+.dadosCertificado {
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+
+.dadosCertificado h3 {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.status {
+  padding: 5px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.validado {
+  background: color-mix(in srgb, var(--color-green) 12%, var(--color-white));
+  color: var(--color-green);
+}
+
+.emAnalise {
+  border: 1px solid var(--color-gold);
+  background: color-mix(in srgb, var(--color-gold) 17%, var(--color-white));
+  color: #805600;
+}
+
+.acoes {
+  display: grid;
+  justify-items: center;
+}
+
+@media (max-width: 350px) {
+  .cardProgresso {
+    grid-template-columns: minmax(0, 108px) minmax(0, 1fr);
+  }
+
+  .certificado {
+    column-gap: 8px;
+  }
+}
