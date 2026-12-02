@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { TextField } from "../../components/ui/TextField";
-import { SETORES } from "../setores/setores.mock";
+import { AvisoDadosDemonstrativos } from "../setores/AvisoDadosDemonstrativos";
+import { buscarSetorPorId } from "../setores/setores.mock";
 import { DetalheSetor } from "./DetalheSetor";
 import styles from "./Mapa.module.css";
 
@@ -27,7 +28,7 @@ export function TelaMapa() {
   const [cardAberto, setCardAberto] = useState(false);
   const termo = normalizar(busca);
   const pinosCorrespondentes = PINOS.filter(({ nome }) => normalizar(nome).includes(termo));
-  const setorSelecionado = SETORES.find(({ id }) => id === setorId) ?? null;
+  const setorSelecionado = setorId ? buscarSetorPorId(setorId) ?? null : null;
   const pinoSelecionado = PINOS.find(({ id }) => id === setorSelecionado?.id);
 
   function abrirSetor(id: string) {
@@ -45,6 +46,10 @@ export function TelaMapa() {
         <h1 id="titulo-mapa">Mapa do campus</h1>
         <p>Campus Renascença</p>
       </header>
+
+      <div className={styles.busca}>
+        <AvisoDadosDemonstrativos />
+      </div>
 
       <div className={styles.busca}>
         <TextField

@@ -42,10 +42,13 @@ export function SetorCard({ setor }: { setor: Setor }) {
             </span>
           ))}
         </div>
-        <p className={styles.cardTexto}>{setor.descricaoCurta}</p>
+        {setor.descricaoCurta && (
+          <p className={styles.cardTexto}>{setor.descricaoCurta}</p>
+        )}
         {setor.localizacao && (
           <p className={styles.cardTexto}>{setor.localizacao}</p>
         )}
+        {setor.horario && <p className={styles.cardTexto}>{setor.horario}</p>}
       </div>
       <ChevronRight size={20} />
     </article>
