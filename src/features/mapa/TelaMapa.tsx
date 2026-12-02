@@ -53,7 +53,11 @@ export function TelaMapa() {
           type="search"
           placeholder="Para onde você quer ir?"
           value={busca}
-          onChange={(evento) => setBusca(evento.target.value)}
+          onChange={(evento) => {
+            setBusca(evento.target.value);
+            setSetorId(null);
+            setCardAberto(false);
+          }}
         />
       </div>
 
