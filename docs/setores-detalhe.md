@@ -8,7 +8,7 @@ A tela vem do `#hash` da URL, igual à navegação principal:
 
 | URL | Tela |
 |---|---|
-| `/#/setores` (ou qualquer outro hash) | Catálogo |
+| `/#/setores` | Catálogo |
 | `/#/setores/<id>` | Detalhe do setor (ex.: `/#/setores/biblioteca`) |
 | `/#/setores/<id inexistente>` | "Setor não encontrado" |
 
@@ -34,9 +34,9 @@ Nome, categorias, descrição, local e horário de atendimento. `descricao`, `lo
 - Abriu um link direto: o botão troca o hash por `#/setores` (`location.replace`).
 - Ao voltar, o foco retorna ao card que estava aberto.
 
-## Atenção ao integrar com a navegação principal
+## Navegação principal
 
-`useRotaHash` (`navegacao/`) só aceita hashes iguais ao id de um destino (`#/mapa`, `#/inicio`...). Um hash como `#/setores/biblioteca` cai em Início se `FluxoSetores` for colocado dentro do `AppNavegavel`. Antes de encaixar, é preciso combinar com o grupo o prefixo da rota (por exemplo `#/mapa/<id>`) e ajustar `useRotaHash` para olhar só o primeiro trecho do hash. Hoje o `App.tsx` renderiza `FluxoSetores` direto, sem a navegação principal.
+`App.tsx` mantém as abas Mapa e Setores. O hash `#/mapa` abre o mapa; `#/setores` e `#/setores/<id>` abrem o catálogo ou o detalhe. Um link direto para o detalhe também seleciona a aba Setores. O botão Voltar do navegador acompanha o hash.
 
 ## Checklist de aceite
 

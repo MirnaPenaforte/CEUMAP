@@ -1,5 +1,62 @@
+import { useEffect, useState } from "react";
+import { Button } from "./components/ui/Button";
+import { TelaMapa } from "./features/mapa/TelaMapa";
 import { FluxoSetores } from "./features/setores/FluxoSetores";
 
+type Tela = "mapa" | "setores";
+
+function lerTela(): Tela {
+  const hash = window.location.hash;
+  return hash === "#/setores" || hash.startsWith("#/setores/")
+    ? "setores"
+    : "mapa";
+}
+
 export default function App() {
-  return <FluxoSetores />;
+  const [tela, setTela] = useState<Tela>(lerTela);
+
+  useEffect(() => {
+    const aoMudarHash = () => setTela(lerTela());
+    window.addEventListener("hashchange", aoMudarHash);
+    return () => window.removeEventListener("hashchange", aoMudarHash);
+  }, []);
+
+  function navegar(destino: Tela) {
+    setTela(destino);
+    window.location.hash = destino === "mapa" ? "#/mapa" : "#/setores";
+  }
+
+  return (
+    <>
+      <nav
+        aria-label="Navegação principal"
+        style={{
+          boxSizing: "border-box",
+          display: "flex",
+          gap: 8,
+          maxWidth: 480,
+          margin: "0 auto",
+          padding: "16px 24px",
+        }}
+      >
+        <Button
+          variant={tela === "mapa" ? "primary" : "secondary"}
+          style={{ flex: 1 }}
+          aria-current={tela === "mapa" ? "page" : undefined}
+          onClick={() => navegar("mapa")}
+        >
+          Mapa
+        </Button>
+        <Button
+          variant={tela === "setores" ? "primary" : "secondary"}
+          style={{ flex: 1 }}
+          aria-current={tela === "setores" ? "page" : undefined}
+          onClick={() => navegar("setores")}
+        >
+          Setores
+        </Button>
+      </nav>
+      {tela === "mapa" ? <TelaMapa /> : <FluxoSetores />}
+    </>
+  );
 }
