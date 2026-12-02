@@ -1,0 +1,95 @@
+/* O contêiner só recebe foco por código (tabIndex -1); não é um controle. */
+.telaDetalhe:focus {
+  outline: none;
+}
+
+.detalhe {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px 16px;
+  border: 1px solid var(--color-line, #dce4ee);
+  border-radius: var(--card-radius, 12px);
+  background: var(--color-white, #fff);
+  overflow-wrap: anywhere;
+}
+
+.cabecalho {
+  display: grid;
+  gap: 8px;
+}
+
+.titulo {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.descricao {
+  margin: 0;
+  color: var(--color-muted, #586a80);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.campos {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.campo {
+  display: grid;
+  gap: 2px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--color-line, #dce4ee);
+}
+
+.rotulo {
+  color: var(--color-muted, #586a80);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.valor,
+.valorAusente {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.valor {
+  font-weight: 600;
+}
+
+.valorAusente {
+  color: var(--color-muted, #586a80);
+}
+
+.voltar {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 4px;
+  min-height: var(--touch-target-min, 44px);
+  padding: 8px 12px 8px 4px;
+  border: 1px solid transparent;
+  border-radius: var(--card-radius, 12px);
+  background: transparent;
+  color: var(--color-navy, #0b2a5b);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.voltar:hover {
+  background: var(--color-chip, #eaf1fa);
+}
+
+.voltar:focus-visible {
+  outline: 2px solid var(--color-navy, #0b2a5b);
+  outline-offset: 2px;
+}

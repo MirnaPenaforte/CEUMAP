@@ -68,7 +68,6 @@ export function TelaMapa() {
           className={styles.planta}
           src={PLANTA}
           alt="Planta esquemática do campus Renascença"
-         
         />
         {pinoSelecionado && (
           <svg
