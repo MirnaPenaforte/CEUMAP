@@ -84,6 +84,7 @@
 }
 
 .card {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
@@ -93,6 +94,32 @@
   border-radius: var(--card-radius, 12px);
   background: var(--color-white, #fff);
   overflow-wrap: anywhere;
+}
+
+.card:hover {
+  border-color: var(--color-navy, #0b2a5b);
+}
+
+.cardLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Estica a área clicável do link para o card inteiro. */
+.cardLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.cardLink:focus-visible {
+  outline: none;
+}
+
+.cardLink:focus-visible::after {
+  outline: 2px solid var(--color-navy, #0b2a5b);
+  outline-offset: 2px;
 }
 
 .cardConteudo {

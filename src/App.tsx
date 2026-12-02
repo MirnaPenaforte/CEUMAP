@@ -1,5 +1,5 @@
-import { TelaSetores } from "./features/setores/TelaSetores";
+import { FluxoSetores } from "./features/setores/FluxoSetores";
 
 export default function App() {
-  return <TelaSetores />;
+  return <FluxoSetores />;
 }
