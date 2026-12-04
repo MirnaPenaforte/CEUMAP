@@ -1,13 +1,19 @@
 import { useEffect, useState } from "react";
 import { Button } from "./components/ui/Button";
 import { WelcomeScreen } from "./features/acesso/WelcomeScreen";
+import { TelaHoras } from "./features/horas/TelaHoras";
 import { TelaMapa } from "./features/mapa/TelaMapa";
 import { FluxoSetores } from "./features/setores/FluxoSetores";
 
-type Tela = "mapa" | "setores";
+type Tela = "mapa" | "setores" | "horas";
 
 function lerTela(): Tela {
   const hash = window.location.hash;
+
+  if (hash === "#/horas") {
+    return "horas";
+  }
+
   return hash === "#/setores" || hash.startsWith("#/setores/")
     ? "setores"
     : "mapa";
@@ -25,7 +31,7 @@ export default function App() {
 
   function navegar(destino: Tela) {
     setTela(destino);
-    window.location.hash = destino === "mapa" ? "#/mapa" : "#/setores";
+    window.location.hash = `#/${destino}`;
   }
 
   if (!entrou) {
@@ -61,8 +67,23 @@ export default function App() {
         >
           Setores
         </Button>
+        <Button
+          variant={tela === "horas" ? "primary" : "secondary"}
+          style={{ flex: 1 }}
+          aria-current={tela === "horas" ? "page" : undefined}
+          onClick={() => navegar("horas")}
+        >
+          Horas
+        </Button>
       </nav>
-      {tela === "mapa" ? <TelaMapa /> : <FluxoSetores />}
+
+      {tela === "mapa" && <TelaMapa />}
+      {tela === "setores" && <FluxoSetores />}
+      {tela === "horas" && (
+        <TelaHoras
+          onAdicionarCertificado={() => alert("Em breve: adicionar certificado!")}
+        />
+      )}
     </>
   );
 }
