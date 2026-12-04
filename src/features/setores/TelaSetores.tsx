@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { TextField } from "../../components/ui/TextField";
+import { AvisoDadosDemonstrativos } from "./AvisoDadosDemonstrativos";
 import { EmptyState } from "./EmptyState";
 import { FiltroCategorias } from "./FiltroCategorias";
 import { SetorCard } from "./SetorCard";
@@ -22,11 +23,20 @@ export function TelaSetores() {
   const termo = normalizarBusca(busca);
 
   const resultados = SETORES.filter((setor) => {
-    const correspondeAoNome = normalizarBusca(setor.nome).includes(termo);
+    const camposPesquisaveis = [
+      setor.nome,
+      ...setor.categorias,
+      setor.descricaoCurta,
+      setor.localizacao,
+      setor.horario,
+    ];
+    const correspondeAoTermo = camposPesquisaveis.some(
+      (campo) => campo !== undefined && normalizarBusca(campo).includes(termo),
+    );
     const correspondeACategoria =
       categoria === null || setor.categorias.includes(categoria);
 
-    return correspondeAoNome && correspondeACategoria;
+    return correspondeAoTermo && correspondeACategoria;
   });
 
   function limparFiltros() {
@@ -44,6 +54,7 @@ export function TelaSetores() {
         <p className={styles.subtitulo}>
           Encontre o lugar certo, sem perder tempo.
         </p>
+        <AvisoDadosDemonstrativos />
       </header>
 
       <div className={styles.busca}>

@@ -15,7 +15,7 @@ export function SetorDetalhe({ setor }: { setor: Setor }) {
   const tituloId = useId();
 
   const campos = [
-    { rotulo: "Local", valor: setor.local },
+    { rotulo: "Local", valor: setor.localizacao },
     { rotulo: "Horário de atendimento", valor: setor.horario },
   ];
 

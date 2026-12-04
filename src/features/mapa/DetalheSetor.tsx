@@ -1,5 +1,6 @@
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { Button } from "../../components/ui/Button";
+import { AvisoDadosDemonstrativos } from "../setores/AvisoDadosDemonstrativos";
 import type { Setor } from "../setores/setor";
 import styles from "./DetalheSetor.module.css";
 
@@ -46,15 +47,6 @@ function X({ size }: { size: number }) {
   );
 }
 
-// Nestes registros do mock, descricaoCurta guarda o local
-// e localizacao guarda o horário.
-const SETORES_COM_HORARIO = new Set([
-  "apoio-ao-aluno",
-  "central-de-matricula",
-  "central-de-atendimento-ao-aluno",
-  "achados-e-perdidos",
-]);
-
 export function DetalheSetor({
   setor,
   numeroPino,
@@ -65,11 +57,7 @@ export function DetalheSetor({
   const tituloId = useId();
   const detalhesId = useId();
   const [detalhesAbertos, setDetalhesAbertos] = useState(false);
-
-  const temHorarioNoMock = SETORES_COM_HORARIO.has(setor.id);
-  const local = temHorarioNoMock ? setor.descricaoCurta : setor.localizacao;
-  const horario = temHorarioNoMock ? setor.localizacao : undefined;
-
+  const descricaoDetalhada = setor.descricao ?? setor.descricaoCurta;
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -105,16 +93,19 @@ export function DetalheSetor({
         </button>
 
         <h2 id={tituloId} className={styles.titulo}>{setor.nome}</h2>
-        {local && <p className={styles.local}>{local}</p>}
+        <AvisoDadosDemonstrativos />
+        {setor.localizacao && (
+          <p className={styles.local}>{setor.localizacao}</p>
+        )}
 
         <p className={styles.horario}>
           <Clock size={18} />
-          {horario ?? "Horário não informado"}
+          {setor.horario ?? "Horário não informado"}
         </p>
 
         <div id={detalhesId} hidden={!detalhesAbertos}>
           <p>{setor.categorias.join(" · ")}</p>
-          {!temHorarioNoMock && <p>{setor.descricaoCurta}</p>}
+          {descricaoDetalhada && <p>{descricaoDetalhada}</p>}
         </div>
 
         {numeroPino !== undefined && (
